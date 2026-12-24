@@ -1,0 +1,1124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KNOVA — Our Little Universe</title>
+<style>
+:root{
+ --bg:#170d19;--panel:#251522;--panel2:#321c2b;
+ --red:#a83252;--pink:#e9a1b5;--text:#fff0f4;
+ --muted:#bba4ae;--line:#512a40;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+ background-image:radial-gradient(ellipse at top left,#482039,transparent 40%);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.primary{
+ background:linear-gradient(135deg,#c34a69,#812642);
+ color:white;border:0;border-radius:10px;padding:11px 17px;
+ font-weight:bold;
+}
+.secondary{
+ background:#392033;color:#f3c4d0;border:1px solid #75415a;
+ border-radius:9px;padding:9px 13px;
+}
+input,textarea,select{
+ background:#190f1b;color:white;border:1px solid var(--line);
+ border-radius:9px;padding:11px;outline:none;
+}
+textarea{resize:vertical}
+.logo{
+ display:flex;align-items:center;gap:10px;
+ font-family:Georgia,serif;font-style:italic;
+ font-size:29px;color:var(--pink);letter-spacing:2px;
+}
+.logo-mark{
+ width:37px;height:37px;border:1px solid var(--pink);
+ border-radius:12px;display:grid;place-items:center;
+ font-family:Georgia,serif;font-style:normal;
+ font-size:22px;color:var(--pink);
+ box-shadow:0 0 17px #bd526b44;
+}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:16px;overflow:hidden;margin-bottom:20px;
+}
+.muted{color:var(--muted)}
+/* LOGIN */
+#loginScreen{
+ min-height:100vh;display:grid;place-items:center;padding:20px;
+ background:radial-gradient(ellipse at 50% 25%,#51213c,#170d19 65%);
+}
+.login-card{
+ width:100%;max-width:420px;background:#251522ed;
+ border:1px solid #704056;border-radius:23px;padding:35px 30px;
+ box-shadow:0 20px 80px #0008;text-align:center;
+}
+.login-card .logo{justify-content:center;font-size:39px;margin-bottom:9px}
+.login-sub{color:var(--muted);font-family:Georgia,serif;font-style:italic;margin-bottom:30px}
+.login-card input{width:100%;margin-bottom:13px;padding:13px}
+.login-card .primary{width:100%;margin-top:8px;padding:13px}
+.login-error{color:#ff829f;font-size:12px;min-height:20px;margin-top:12px}
+.login-bottom{font-size:11px;color:#997c89;margin-top:22px}
+/* HEADER */
+header{
+ position:sticky;top:0;z-index:10;background:#190f1bed;
+ backdrop-filter:blur(15px);border-bottom:1px solid var(--line);
+ padding:13px 5%;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+header .logo{font-size:25px}
+.header-right{display:flex;align-items:center;gap:13px}
+.header-user{font-size:12px;color:var(--pink)}
+/* MAIN */
+.layout{
+ max-width:1120px;margin:28px auto;padding:0 18px;
+ display:grid;grid-template-columns:minmax(0,660px) 290px;gap:28px;
+}
+.navtabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.tab{
+ padding:10px 15px;border-radius:10px;background:#281725;
+ border:1px solid var(--line);color:var(--muted);
+}
+.tab.active{background:var(--red);color:white;border-color:var(--red)}
+.page-title{
+ font-family:Georgia,serif;color:var(--pink);
+ font-weight:normal;font-size:27px;margin:12px 0 18px;
+}
+.stories{display:flex;gap:20px;padding:18px;overflow:auto}
+.story{text-align:center;font-size:11px;color:var(--muted);min-width:65px}
+.story-icon{
+ width:60px;height:60px;border-radius:50%;margin:0 auto 7px;
+ display:grid;place-items:center;font-size:23px;
+ background:linear-gradient(135deg,#e9a1b5,#872b49);
+ border:3px solid #e8a5b9;
+}
+.post-head{display:flex;align-items:center;gap:12px;padding:14px}
+.avatar{
+ width:43px;height:43px;border-radius:50%;background:#71354e;
+ display:grid;place-items:center;overflow:hidden;font-weight:bold;
+ flex-shrink:0;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.username{font-weight:bold;font-size:14px}
+.date{font-size:11px;color:var(--muted);margin-top:4px}
+.post-image{width:100%;max-height:620px;object-fit:cover;display:block}
+.no-image{
+ height:280px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#4a2037,#1e1420);
+ color:#e9b8c6;font-family:Georgia,serif;font-size:27px;
+}
+.post-actions{display:flex;gap:17px;padding:12px 15px 4px}
+.action{font-size:25px;background:none;color:white;padding:0}
+.action.liked{color:#f04e77}
+.likes,.caption,.comments{padding:5px 15px;font-size:13px}
+.caption{line-height:1.6}
+.comments{color:#d8bdc8;line-height:1.8;overflow-wrap:anywhere}
+.comment-form{display:flex;padding:12px;gap:10px;border-top:1px solid #ffffff12}
+.comment-form input{flex:1;min-width:0;background:transparent;border:0}
+.comment-form button{background:none;color:var(--pink);font-weight:bold;border:0}
+.profile-box{padding:18px}
+.profile-top{display:flex;gap:12px;align-items:center}
+.profile-photo{
+ width:65px;height:65px;border-radius:50%;overflow:hidden;
+ display:grid;place-items:center;background:#71354e;font-size:25px;
+}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.bio{font-size:13px;color:#d8bdc8;line-height:1.7;margin-top:14px;white-space:pre-wrap}
+.side-title{font-family:Georgia,serif;color:var(--pink);font-size:21px}
+.note{padding:15px;color:#f0c4ce;background:var(--panel2);border-radius:10px;line-height:1.6}
+.side-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+/* EXPLORE */
+.categories{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;
+}
+.category{
+ min-height:105px;border:1px solid var(--line);border-radius:14px;
+ background:linear-gradient(140deg,#492039,#241522);
+ color:white;text-align:left;padding:14px;
+ transition:.2s;
+}
+.category:hover{transform:translateY(-3px);border-color:var(--pink)}
+.category .emoji{font-size:24px;display:block;margin-bottom:10px}
+.category strong{font-size:13px}
+.category small{display:block;color:#d0aeba;margin-top:5px;font-size:10px}
+.explore-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.explore-item{
+ position:relative;aspect-ratio:1;background:#321c2b;
+ border-radius:9px;overflow:hidden;cursor:pointer;
+}
+.explore-item img{width:100%;height:100%;object-fit:cover}
+.explore-item .overlay{
+ position:absolute;inset:0;background:#0008;display:flex;
+ align-items:center;justify-content:center;opacity:0;
+ font-size:13px;
+}
+.explore-item:hover .overlay{opacity:1}
+.empty{
+ text-align:center;padding:45px 15px;color:var(--muted);
+}
+.message-card{padding:20px;line-height:1.8}
+.message-card h3{font-family:Georgia,serif;color:var(--pink)}
+/* MODAL */
+.modal-bg{
+ display:none;position:fixed;inset:0;background:#000c;
+ z-index:30;align-items:center;justify-content:center;padding:15px;
+}
+.modal-bg.show{display:flex}
+.modal{
+ background:var(--panel);border:1px solid #704056;border-radius:17px;
+ padding:23px;width:100%;max-width:460px;max-height:90vh;overflow:auto;
+}
+.modal h2{font-family:Georgia,serif;color:var(--pink)}
+.field{margin:14px 0}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%}
+.modal-footer{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.close{float:right;background:none;border:0;color:white;font-size:24px}
+footer{text-align:center;color:#896f7c;font-size:10px;padding:30px}
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  min-height: 430px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.chat-users {
+  background: #1e1220;
+  border-right: 1px solid var(--line);
+  padding: 12px;
+}
+
+.chat-user {
+  width: 100%;
+  padding: 13px 8px;
+  background: transparent;
+  color: white;
+  border: 0;
+  text-align: left;
+  border-radius: 10px;
+}
+
+.chat-user.active {
+  background: #492238;
+}
+
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-header {
+  padding: 15px;
+  border-bottom: 1px solid var(--line);
+  color: var(--pink);
+  font-weight: bold;
+}
+
+.chat-body {
+  flex: 1;
+  min-height: 270px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 78%;
+  padding: 11px 14px;
+  border-radius: 15px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bubble.mine {
+  align-self: flex-end;
+  background: #a83252;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble.theirs {
+  align-self: flex-start;
+  background: #402438;
+  border-bottom-left-radius: 4px;
+}
+
+.bubble small {
+  display: block;
+  opacity: .7;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.chat-compose {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.chat-compose input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media(max-width:500px) {
+  .chat-layout {
+    grid-template-columns: 105px 1fr;
+  }
+}
+
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static}
+}
+@media(max-width:520px){
+ header{padding:12px}
+ header .logo{font-size:21px}
+ .logo-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e9a1b5;
+  border-radius: 50%;
+  color: #f6c3d1;
+  background: radial-gradient(circle, #683149, #251522);
+  box-shadow: 0 0 18px #c65b7a55;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  position: relative;
+}
+
+.logo-mark::after {
+  content: "✦";
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  font-size: 13px;
+  color: #f6c3d1;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<section id="loginScreen">
+ <div class="login-card">
+  <div class="logo">
+   <span class="logo-mark">K✦</span> KNOVA
+  </div>
+  <div class="login-sub">A little universe made for us.</div>
+  <form onsubmit="login(event)">
+   <input id="loginUsername" placeholder="Username" autocomplete="username" required>
+   <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+   <button class="primary">ENTER KNOVA ✦</button>
+  </form>
+  <div id="loginError" class="login-error"></div>
+  <div class="login-bottom">A private little space for two.</div>
+ </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+<div id="website" class="hidden">
+<header>
+<div class="logo">
+  <span class="logo-mark">✦K</span>
+  KNOVA
+</div>
+ <div class="header-right">
+  <span class="header-user" id="headerUser"></span>
+  <button class="secondary" onclick="logout()">Log out ↗</button>
+ </div>
+</header>
+
+<div class="layout">
+ <main>
+  <div class="navtabs">
+   <button class="tab active" id="tabHome" onclick="showPage('home')">⌂ Home</button>
+   <button class="tab" id="tabExplore" onclick="showPage('explore')">✧ Explore</button>
+   <button class="tab" id="tabMessages" onclick="showPage('messages')">✉ Messages</button>
+   <button class="tab" id="tabProfile" onclick="showPage('profile')">♡ Profile</button>
+  </div>
+  <div id="pageContent"></div>
+ </main>
+
+ <aside class="sidebar">
+  <div class="card profile-box">
+   <div class="profile-top">
+    <div class="profile-photo" id="sideAvatar">K</div>
+    <div>
+     <div class="username" id="sideUsername">@knova</div>
+     <div class="date" id="sideName">Your name</div>
+    </div>
+   </div>
+   <div class="bio" id="sideBio"></div>
+   <div class="side-buttons">
+    <button class="secondary owner-only" onclick="editProfile()">Edit profile</button>
+    <button class="secondary owner-only" onclick="newPost()">＋ Add post</button>
+   </div>
+  </div>
+
+  <div class="card profile-box">
+   <h3 class="side-title">A little note ✉</h3>
+   <div class="note" id="sideNote"></div>
+   <div class="side-buttons">
+    <button class="secondary owner-only" onclick="editNote()">Edit note</button>
+   </div>
+  </div>
+
+  <div class="card profile-box">
+   <h3 class="side-title">Our universe ✦</h3>
+   <p class="muted" style="font-size:12px;line-height:1.8">
+    Pictures, little messages, favorite places, and memories worth keeping.
+   </p>
+  </div>
+ </aside>
+</div>
+<footer>KNOVA ✦ A LITTLE UNIVERSE OF MEMORIES</footer>
+</div>
+
+<div class="modal-bg" id="modalBg">
+ <div class="modal">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+// =======================================
+// TWO ACCOUNTS ONLY — CHANGE THESE VALUES
+// =======================================
+const ACCOUNTS = [
+ {username:"My Wife",password:"111425",role:"owner",name:"Owner"},
+ {username:"My Love",password:"111425",role:"guest",name:"Guest"}
+];
+
+// DATA STORAGE
+const KEY="knova_data_v1";
+let session=null;
+let activePage="home";
+let selectedCategory="All";
+
+function starter(){
+ return {
+  profiles:{
+   "My Wife":{
+    username:"My Wife",
+    name:"My Wife",
+    bio:"A little universe of my own. ♡",
+    avatar:""
+   },
+   "My Love":{
+    username:"My Love",
+    name:"My Love",
+    bio:"Collecting little moments. ✦",
+    avatar:""
+   }
+  },
+  note:"Welcome to our little universe. ♡",
+  posts:[],
+  messages:[],
+  communityAdded:false
+ };
+}
+
+function loadData(){
+ try{
+  let saved=localStorage.getItem(KEY);
+  if(saved)return JSON.parse(saved);
+
+  // Import existing Rouge website data if available.
+  let old=localStorage.getItem("rouge_website_data");
+  if(old){
+   let previous=JSON.parse(old);
+   if(previous.profile){
+    previous.profile.username="knovaowner";
+    previous.posts=(previous.posts||[]).map(p=>({
+     ...p,category:p.category||"Memories",
+     username:"knovaowner"
+    }));
+    localStorage.setItem(KEY,JSON.stringify(previous));
+    return previous;
+   }
+  }
+ }catch(e){}
+ return starter();
+}
+let data=loadData();
+
+data.profiles = data.profiles || {};
+
+ACCOUNTS.forEach(account => {
+ if(!data.profiles[account.username]){
+  data.profiles[account.username] = {
+   username:account.username,
+   name:account.name,
+   bio:"A little universe of my own. ♡",
+   avatar:""
+  };
+ }
+});
+
+data.posts = data.posts || [];
+data.messages = data.messages || [];
+
+data.posts.forEach(p => {
+ p.likes = p.likes || [];
+ p.comments = p.comments || [];
+ p.favorites = p.favorites || [];
+});
+
+function currentProfile(){
+ return data.profiles[session.username];
+}
+if(data.profile){
+ const old = data.profile;
+
+ data.profiles["My Wife"] = {
+  ...data.profiles["My Wife"],
+  ...old,
+  username:"My Wife"
+ };
+
+ delete data.profile;
+ save();
+}
+// Add example community posts only once
+if (!data.communityAdded) {
+
+  const examples = [
+    {
+      username: "Luna",
+      caption: "A little reminder that beautiful things take time. 🌷",
+      category: "Random"
+    },
+    {
+      username: "Mika",
+      caption: "Somewhere between the sunset and my thoughts. 🌅",
+      category: "Places"
+    },
+    {
+      username: "Clouds",
+      caption: "Today feels like a good day to make memories. ☁️",
+      category: "Random"
+    },
+    {
+      username: "Elena",
+      caption: "Flowers, quiet mornings, and little happiness. 🌸",
+      category: "Random"
+    },
+    {
+      username: "Noah",
+      caption: "Collect moments, not things. ✨",
+      category: "Memories"
+    }
+  ];
+
+  examples.forEach((p, i) => {
+    data.posts.push({
+      id: Date.now() + i + 100,
+      username: p.username,
+      caption: p.caption,
+      category: p.category,
+      image: "",
+      date: new Date().toISOString(),
+      likes: [],
+      comments: [],
+      favorites: [],
+      community: true
+    });
+  });
+
+  data.communityAdded = true;
+  save();
+}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+}
+function esc(s=""){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function isOwner(){
+ return session&&session.role==="owner";
+}
+
+// LOGIN
+function login(e){
+ e.preventDefault();
+ let u=document.getElementById("loginUsername").value.trim();
+ let p=document.getElementById("loginPassword").value;
+
+ let account=ACCOUNTS.find(a=>
+  a.username===u&&a.password===p
+ );
+
+ if(!account){
+  document.getElementById("loginError").textContent="Incorrect username or password.";
+  return;
+ }
+
+ session=account;
+ document.getElementById("loginScreen").classList.add("hidden");
+ document.getElementById("website").classList.remove("hidden");
+ document.getElementById("headerUser").textContent=
+  "Logged in as "+account.name+(isOwner()?" • OWNER":"");
+ render();
+}
+function logout(){
+ session=null;
+ document.getElementById("website").classList.add("hidden");
+ document.getElementById("loginScreen").classList.remove("hidden");
+ document.getElementById("loginPassword").value="";
+ document.getElementById("loginUsername").value="";
+}
+
+// PAGE NAVIGATION
+function showPage(page){
+ activePage=page;
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ let tab=document.getElementById("tab"+page.charAt(0).toUpperCase()+page.slice(1));
+ if(tab)tab.classList.add("active");
+ render();
+}
+
+function render(){
+ renderProfile();
+ document.querySelectorAll(".owner-only").forEach(el=>{
+  el.classList.toggle("hidden",!isOwner());
+ });
+
+ if(activePage==="home")renderHome();
+ if(activePage==="explore")renderExplore();
+ if(activePage==="messages")renderMessages();
+ if(activePage==="profile")renderProfilePage();
+}
+
+function renderProfile(){
+
+ let p = currentProfile();
+
+ document.getElementById("sideUsername").textContent =
+  "@" + p.username;
+
+ document.getElementById("sideName").textContent =
+  p.name;
+
+ document.getElementById("sideBio").textContent =
+  p.bio;
+
+ document.getElementById("sideNote").textContent =
+  data.note;
+
+ document.getElementById("sideAvatar").innerHTML =
+  p.avatar
+   ? `<img src="${p.avatar}">`
+   : esc(p.name[0] || "K");
+}
+
+// HOME
+
+function renderHome(){
+ let posts=[...data.posts].reverse();
+ let html=`
+ <div class="card stories">
+
+ <button class="story" onclick="filterHome('All')">
+  <div class="story-icon">✦</div>
+  Your Space
+ </button>
+
+ <button class="story" onclick="filterHome('Memories')">
+  <div class="story-icon">♡</div>
+  Memories
+ </button>
+
+ <button class="story" onclick="filterHome('Moments')">
+  <div class="story-icon">✧</div>
+  Moments
+ </button>
+
+ <button class="story" onclick="filterHome('Night')">
+  <div class="story-icon">☾</div>
+  Night
+ </button>
+
+</div>
+ <h2 class="page-title">For the memories. ♡</h2>
+ ${isOwner()?'<button class="primary" onclick="newPost()" style="margin-bottom:18px">＋ Create a post</button>':''}
+ `;
+ html+=posts.length?posts.map(postHTML).join(""):`
+ <div class="card empty">
+  <h2 style="font-family:Georgia;color:var(--pink)">Welcome to KNOVA ✦</h2>
+  <p>Your little universe is waiting for its first memory.</p>
+  ${isOwner()?'<button class="primary" onclick="newPost()">Create your first post</button>':''}
+ </div>`;
+ document.getElementById("pageContent").innerHTML=html;
+}
+
+function postHTML(p){
+ let liked=session&&p.likes.includes(session.username);
+ return `
+ <article class="card">
+  <div class="post-head">
+   <div class="avatar">${esc(p.username[0].toUpperCase())}</div>
+   <div>
+    <div class="username">${esc(p.username)}</div>
+    <div class="date">${esc(p.category||"Memories")} • ${new Date(p.date).toLocaleDateString()}</div>
+   </div>
+   ${isOwner()?`<button class="secondary" style="margin-left:auto" onclick="editPost(${p.id})">•••</button>`:""}
+  </div>
+  ${p.image?`<img class="post-image" src="${p.image}">`:
+   '<div class="no-image">a moment to remember ♡</div>'}
+  <div class="post-actions">
+   <button class="action ${liked?"liked":""}" onclick="likePost(${p.id})">${liked?"♥":"♡"}</button>
+   <button class="action" onclick="document.getElementById('comment'+${p.id}).focus()">♧</button>
+   <button class="action" onclick="toggleFavorite(${p.id})">${p.favorites?.includes(session.username)?"★":"☆"}</button>
+  </div>
+  <div class="likes">
+   <b>${p.likes.length} ${p.likes.length===1?"like":"likes"}</b>
+   ${p.likes.length?`<button style="background:none;color:var(--pink)" onclick="showLikes(${p.id})">See who liked</button>`:""}
+  </div>
+  <div class="caption"><b>${esc(p.username)}</b> ${esc(p.caption)}</div>
+  <div class="comments">
+   ${(p.comments||[]).map(c=>`<div><b>${esc(c.user)}</b> ${esc(c.text)}</div>`).join("")}
+  </div>
+  <form class="comment-form" onsubmit="addComment(event,${p.id})">
+   <input id="comment${p.id}" placeholder="Add a comment..." maxlength="300">
+   <button>Post</button>
+  </form>
+  ${isOwner()?`<div style="padding:10px;text-align:right">
+   <button class="secondary" onclick="deletePost(${p.id})">Delete post</button>
+  </div>`:""}
+ </article>`;
+}
+
+// LIKES AND COMMENTS
+function likePost(id){
+ let p=data.posts.find(x=>x.id===id);
+ let i=p.likes.indexOf(session.username);
+ if(i>=0)p.likes.splice(i,1);
+ else p.likes.push(session.username);
+ save();render();
+}
+function addComment(e,id){
+ e.preventDefault();
+ let input=document.getElementById("comment"+id);
+ let value=input.value.trim();
+ if(!value)return;
+ let p=data.posts.find(x=>x.id===id);
+ p.comments.push({user:session.username,text:value});
+ save();render();
+}
+function showLikes(id){
+ let p=data.posts.find(x=>x.id===id);
+ alert(p.likes.length?"Liked by:\n"+p.likes.join("\n"):"No likes yet.");
+}
+function toggleFavorite(id){
+ let p=data.posts.find(x=>x.id===id);
+ p.favorites=p.favorites||[];
+ let i=p.favorites.indexOf(session.username);
+ if(i>=0)p.favorites.splice(i,1);
+ else p.favorites.push(session.username);
+ save();render();
+}
+
+// EXPLORE
+const categories=[
+ ["All","✦","Everything"],
+ ["Memories","♡","Our moments"],
+ ["Pets","🐾","Furry friends"],
+ ["Places","🌙","Places to go"],
+ ["Messages","✉","Little letters"],
+ ["Random","☁","Anything"],
+ ["Favorites","★","Saved posts"]
+];
+
+function renderExplore(){
+ let posts = [...data.posts];
+
+ // Random feed
+ posts.sort(() => Math.random() - 0.5);
+
+ document.getElementById("pageContent").innerHTML = `
+  <h2 class="page-title">Discover KNOVA ✦</h2>
+
+  <p class="muted" style="font-size:13px;margin-bottom:20px">
+   Little moments from around our universe.
+  </p>
+
+  <div id="randomFeed">
+   ${posts.length ? posts.map(postHTML).join("") : `
+    <div class="card empty">
+     <h2>Nothing to explore yet ♡</h2>
+    </div>
+   `}
+  </div>
+
+  <button class="secondary"
+   onclick="renderExplore()"
+   style="width:100%;margin:15px 0">
+   ↻ Discover more
+  </button>
+ `;
+}
+function openExplorePost(id){
+ showPage("home");
+ setTimeout(()=>{
+  let el=document.querySelector('[onclick*="likePost('+id+')"]');
+  el?.closest(".card")?.scrollIntoView({behavior:"smooth"});
+ },100);
+}
+
+// MESSAGES
+let activeChat = "";
+
+function renderMessages(){
+
+ const other = ACCOUNTS.find(
+  a => a.username !== session.username
+ );
+
+ if(!activeChat || activeChat === session.username){
+  activeChat = other.username;
+ }
+
+ const conversation = data.messages.filter(m =>
+  (m.from === session.username && m.to === activeChat) ||
+  (m.from === activeChat && m.to === session.username)
+ );
+
+ document.getElementById("pageContent").innerHTML = `
+  <h2 class="page-title">Messages ♡</h2>
+
+  <p class="muted" style="font-size:13px">
+   Your private little conversation.
+  </p>
+
+  <div class="chat-layout">
+
+   <div class="chat-users">
+    <p class="muted" style="font-size:11px">CHATS</p>
+
+    <button class="chat-user active">
+     ♡ ${esc(activeChat)}
+    </button>
+   </div>
+
+   <div class="chat-window">
+
+    <div class="chat-header">
+     ✦ ${esc(activeChat)}
+     <div class="muted" style="font-size:10px">
+      KNOVA account
+     </div>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+
+     ${conversation.length ? conversation.map(m => `
+      <div class="bubble ${
+       m.from === session.username ? "mine" : "theirs"
+      }">
+       ${esc(m.text)}
+       <small>${new Date(m.date).toLocaleString()}</small>
+      </div>
+     `).join("") : `
+      <div class="empty">
+       <h3>Say hello! ♡</h3>
+       <p>Your conversation starts here.</p>
+      </div>
+     `}
+
+    </div>
+
+    <form class="chat-compose" onsubmit="sendMessage(event)">
+     <input
+      id="messageInput"
+      placeholder="Write a message..."
+      maxlength="2000"
+      required
+     >
+     <button class="primary">➤</button>
+    </form>
+
+   </div>
+  </div>
+ `;
+
+ let body = document.getElementById("chatBody");
+ body.scrollTop = body.scrollHeight;
+}
+
+function sendMessage(e){
+
+ e.preventDefault();
+
+ let input = document.getElementById("messageInput");
+ let text = input.value.trim();
+
+ if(!text || !session) return;
+
+ data.messages.push({
+  from:session.username,
+  to:activeChat,
+  text:text,
+  date:new Date().toISOString()
+ });
+
+ save();
+ renderMessages();
+}
+
+// PROFILE PAGE
+function renderProfilePage(){
+
+ let p = currentProfile();
+
+ let myPosts = [...data.posts]
+  .filter(post => post.username === session.username)
+  .reverse();
+
+ document.getElementById("pageContent").innerHTML = `
+
+  <div class="card profile-box" style="text-align:center;padding:30px">
+
+   <div class="profile-photo"
+    style="width:100px;height:100px;margin:auto">
+
+    ${p.avatar
+     ? `<img src="${p.avatar}">`
+     : esc(p.name[0] || "K")}
+
+   </div>
+
+   <h2 class="page-title">${esc(p.name)}</h2>
+
+   <p class="muted">@${esc(session.username)}</p>
+
+   <p>${esc(p.bio)}</p>
+
+   <p class="muted">${myPosts.length} posts</p>
+
+   <button class="primary" onclick="editProfile()">
+    Edit my profile
+   </button>
+
+  </div>
+
+  <h2 class="page-title">My memories ♡</h2>
+
+  <div class="explore-grid">
+
+   ${myPosts.map(post=>`
+    <div class="explore-item"
+     onclick="openExplorePost(${post.id})">
+
+     ${post.image
+      ? `<img src="${post.image}">`
+      : `<div class="no-image" style="height:100%">♡</div>`}
+
+    </div>
+   `).join("")}
+
+  </div>
+
+  ${myPosts.length===0
+   ? `<div class="card empty">
+       Your first memory will appear here. ♡
+      </div>`
+   : ""}
+ `;
+}
+
+// MODALS
+function openModal(html){
+ document.getElementById("modalContent").innerHTML=html;
+ document.getElementById("modalBg").classList.add("show");
+}
+function closeModal(){
+ document.getElementById("modalBg").classList.remove("show");
+}
+function readImage(file){
+ return new Promise(resolve=>{
+  if(!file){resolve("");return}
+  let r=new FileReader();
+  r.onload=()=>resolve(r.result);
+  r.readAsDataURL(file);
+ });
+}
+
+// CREATE POST
+function newPost(){
+ if(!session)return;
+ openModal(`
+ <h2>Create something ✦</h2>
+ <form onsubmit="createPost(event)">
+  <div class="field">
+   <label>Choose a picture</label>
+   <input type="file" id="postPhoto" accept="image/*">
+  </div>
+  <div class="field">
+   <label>Category</label>
+   <select id="postCategory">
+    ${categories.filter(c=>c[0]!=="All"&&c[0]!=="Favorites").map(c=>
+    `<option value="${c[0]}">${c[0]}</option>`).join("")}
+   </select>
+  </div>
+  <div class="field">
+   <label>Caption or message</label>
+   <textarea id="postCaption" placeholder="Write something..."></textarea>
+  </div>
+  <div class="modal-footer">
+   <button type="button" class="secondary" onclick="closeModal()">Cancel</button>
+   <button class="primary">Share ♡</button>
+  </div>
+ </form>`);
+}
+async function createPost(e){
+ e.preventDefault();
+ let file=document.getElementById("postPhoto").files[0];
+ if(file&&file.size>4*1024*1024){
+  alert("Please use an image smaller than 4MB.");return;
+ }
+ let image=await readImage(file);
+ data.posts.push({
+  id:Date.now(),username:session.username,
+  caption:document.getElementById("postCaption").value,
+  category:document.getElementById("postCategory").value,
+  image,date:new Date().toISOString(),
+  likes:[],comments:[],favorites:[]
+ });
+ save();closeModal();render();
+}
+
+// EDIT PROFILE
+function editProfile(){
+
+ if(!session)return;
+
+ let p = currentProfile();
+
+ openModal(`
+  <h2>Edit my profile ♡</h2>
+
+  <form onsubmit="saveProfile(event)">
+
+   <div class="field">
+    <label>Display name</label>
+    <input id="pName" value="${esc(p.name)}" required>
+   </div>
+
+   <div class="field">
+    <label>Bio</label>
+    <textarea id="pBio">${esc(p.bio)}</textarea>
+   </div>
+
+   <div class="field">
+    <label>Profile picture</label>
+    <input type="file" id="pPhoto" accept="image/*">
+   </div>
+
+   <div class="modal-footer">
+    <button type="button" class="secondary"
+     onclick="closeModal()">Cancel</button>
+
+    <button class="primary">Save profile ♡</button>
+   </div>
+
+  </form>
+ `);
+}
+
+async function saveProfile(e){
+
+ e.preventDefault();
+
+ if(!session)return;
+
+ let p = currentProfile();
+
+ let file = document.getElementById("pPhoto").files[0];
+
+ if(file && file.size > 4*1024*1024){
+  alert("Image must be under 4MB.");
+  return;
+ }
+
+ p.name = document.getElementById("pName").value;
+ p.bio = document.getElementById("pBio").value;
+
+ if(file){
+  p.avatar = await readImage(file);
+ }
+
+ save();
+ closeModal();
+ render();
+}
+
+// EDIT NOTE
+function editNote(){
+ if(!isOwner())return;
+ openModal(`
+ <h2>Edit little note ✉</h2>
+ <div class="field"><label>Your message</label>
+ <textarea id="newNote">${esc(data.note)}</textarea></div>
+ <button class="primary" onclick="saveNote()">Save note</button>`);
+}
+function saveNote(){
+ data.note=document.getElementById("newNote").value;
+ save();closeModal();render();
+}
+
+// EDIT AND DELETE POSTS
+function editPost(id){
+ let p=data.posts.find(x=>x.id===id);
+ openModal(`
+ <h2>Edit post</h2>
+ <div class="field"><label>Caption</label>
+ <textarea id="editCaption">${esc(p.caption)}</textarea></div>
+ <div class="field"><label>Category</label>
+ <select id="editCategory">
+ ${categories.filter(c=>c[0]!=="All"&&c[0]!=="Favorites").map(c=>
+ `<option ${p.category===c[0]?"selected":""}>${c[0]}</option>`).join("")}
+ </select></div>
+ <button class="primary" onclick="savePostEdit(${id})">Save changes</button>`);
+}
+function savePostEdit(id){
+ let p=data.posts.find(x=>x.id===id);
+ p.caption=document.getElementById("editCaption").value;
+ p.category=document.getElementById("editCategory").value;
+ save();closeModal();render();
+}
+function deletePost(id){
+ if(confirm("Delete this post?")){
+  data.posts=data.posts.filter(p=>p.id!==id);
+  save();render();
+ }
+}
+</script>
+</body>
+</html>
